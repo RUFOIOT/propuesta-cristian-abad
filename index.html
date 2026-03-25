@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta IA Agéntica — Saludsa | Cristian Abad</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6b;
+    --accent: #00c4cc;
+    --gold: #f0b429;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --white: #ffffff;
+    --gray: #94a3b8;
+    --card-bg: rgba(255,255,255,0.04);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,196,204,0.15);
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo { font-size: 1.1rem; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
+  .nav-tag { font-size: 0.75rem; color: var(--gray); background: rgba(0,196,204,0.1); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,196,204,0.2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1628 0%, #0d2144 40%, #0a2d4a 70%, #0a1628 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0,196,204,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(26,58,107,0.3) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,196,204,0.1);
+    border: 1px solid rgba(0,196,204,0.3);
+    color: var(--accent);
+    padding: 6px 20px; border-radius: 30px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+    margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.1; margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #00c4cc 50%, #f0b429 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--gray); margin-bottom: 2rem; font-weight: 300;
+    max-width: 700px; margin-left: auto; margin-right: auto;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .hero-meta-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.8rem 1.5rem; border-radius: 12px;
+    text-align: center;
+  }
+  .hero-meta-item .value { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .hero-meta-item .label { font-size: 0.7rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-badge {
+    display: inline-block;
+    background: rgba(0,196,204,0.1);
+    border: 1px solid rgba(0,196,204,0.2);
+    color: var(--accent);
+    padding: 4px 16px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
+    margin-bottom: 1rem; text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 0.75rem;
+  }
+  .section-desc { color: var(--gray); font-size: 1rem; margin-bottom: 3rem; max-width: 700px; }
+
+  /* PARALLAX */
+  .parallax-banner {
+    width: 100vw; margin-left: calc(-50vw + 50%);
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, #0d2144 0%, #0a2d4a 100%);
+    border-top: 1px solid rgba(0,196,204,0.1);
+    border-bottom: 1px solid rgba(0,196,204,0.1);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .parallax-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,196,204,0.08) 0%, transparent 70%);
+  }
+  .parallax-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: 1rem; position: relative;
+  }
+  .parallax-banner p { color: var(--gray); max-width: 600px; margin: 0 auto; position: relative; }
+
+  /* SITUACION ACTUAL */
+  .situation-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .situation-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+  .situation-card:hover { border-color: rgba(0,196,204,0.3); transform: translateY(-4px); }
+  .situation-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+  .situation-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .situation-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+  .situation-card .status {
+    display: inline-block; margin-top: 1rem;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .status-warning { background: rgba(245,158,11,0.15); color: var(--yellow); border: 1px solid rgba(245,158,11,0.3); }
+  .status-ok { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .status-critical { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+
+  /* SEMAFORO */
+  .semaforo-grid {
+    display: grid; gap: 1.5rem; margin-top: 2rem;
+  }
+  .agente-card {
+    background: var(--card-bg);
+    border-radius: 20px; padding: 2rem;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .agente-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    border-radius: 20px 20px 0 0;
+  }
+  .agente-card.verde { border-color: rgba(34,197,94,0.3); }
+  .agente-card.verde::before { background: linear-gradient(90deg, var(--green), #16a34a); }
+  .agente-card.amarillo { border-color: rgba(245,158,11,0.3); }
+  .agente-card.amarillo::before { background: linear-gradient(90deg, var(--yellow), #d97706); }
+  .agente-card.rojo { border-color: rgba(239,68,68,0.3); }
+  .agente-card.rojo::before { background: linear-gradient(90deg, var(--red), #dc2626); }
+  .agente-card:hover { transform: translateY(-4px); }
+
+  .agente-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .agente-name { font-size: 1.2rem; font-weight: 700; }
+  .agente-role { font-size: 0.8rem; color: var(--gray); margin-top: 4px; }
+  .semaforo-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; flex-shrink: 0;
+    box-shadow: 0 0 12px currentColor;
+  }
+  .dot-verde { background: var(--green); color: var(--green); }
+  .dot-amarillo { background: var(--yellow); color: var(--yellow); }
+  .dot-rojo { background: var(--red); color: var(--red); }
+
+  .agente-metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .metric-item { text-align: center; }
+  .metric-value { font-size: 1.4rem; font-weight: 800; }
+  .metric-label { font-size: 0.65rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .metric-verde { color: var(--green); }
+  .metric-amarillo { color: var(--yellow); }
+  .metric-rojo { color: var(--red); }
+
+  .agente-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
+  .agente-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.7rem; padding: 4px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--gray);
+  }
+  .agente-nps {
+    margin-top: 1rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px; padding: 0.75rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .nps-icon { font-size: 1rem; }
+
+  /* LEGEND */
+  .legend {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 2rem; padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* ROADMAP */
+  .roadmap { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .roadmap-phase {
+    display: grid; grid-template-columns: 120px 1fr;
+    gap: 1.5rem; align-items: start;
+  }
+  .phase-label {
+    background: linear-gradient(135deg, var(--blue), #0d2144);
+    border: 1px solid rgba(0,196,204,0.2);
+    border-radius: 12px; padding: 0.75rem;
+    text-align: center;
+  }
+  .phase-label .phase-num { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+  .phase-label .phase-time { font-size: 0.7rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+  .phase-content {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .phase-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .phase-items { list-style: none; }
+  .phase-items li {
+    font-size: 0.85rem; color: var(--gray);
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .phase-items li::before { content: '→'; color: var(--accent); }
+
+  /* ROI */
+  .roi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .roi-card {
+    background: linear-gradient(135deg, rgba(0,196,204,0.08), rgba(26,58,107,0.2));
+    border: 1px solid rgba(0,196,204,0.2);
+    border-radius: 16px; padding: 1.5rem; text-align: center;
+  }
+  .roi-value { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+  .roi-label { font-size: 0.8rem; color: var(--gray); margin-top: 0.5rem; }
+  .roi-detail { font-size: 0.7rem; color: rgba(148,163,184,0.6); margin-top: 0.25rem; }
+
+  /* NPS GAUGE */
+  .nps-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center; margin-top: 2rem;
+  }
+  .nps-gauge-wrapper { text-align: center; }
+  .nps-gauge {
+    width: 200px; height: 200px; margin: 0 auto;
+    position: relative;
+  }
+  .nps-circle {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--red) 0deg 72deg,
+      var(--yellow) 72deg 144deg,
+      var(--green) 144deg 360deg
+    );
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .nps-inner {
+    width: 140px; height: 140px;
+    background: var(--navy); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .nps-current { font-size: 2.5rem; font-weight: 800; color: var(--yellow); }
+  .nps-target { font-size: 1rem; color: var(--gray); }
+  .nps-arrow {
+    position: absolute;
+    width: 90px; height: 4px;
+    background: var(--white);
+    top: 50%; left: 50%;
+    transform-origin: left center;
+    transform: translateX(0) translateY(-50%) rotate(-36deg);
+    border-radius: 2px;
+  }
+  .nps-info { }
+  .nps-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+  .nps-bar {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .nps-bar-label { font-size: 0.8rem; color: var(--gray); width: 100px; }
+  .nps-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .nps-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .nps-bar-val { font-size: 0.8rem; font-weight: 700; width: 40px; text-align: right; }
+
+  /* CTA */
+  .cta-section {
+    text-align: center; padding: 5rem 2rem;
+    background: linear-gradient(135deg, #0d2144, #0a1628);
+    width: 100vw; margin-left: calc(-50vw + 50%);
+    border-top: 1px solid rgba(0,196,204,0.15);
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: 1rem;
+  }
+  .cta-subtitle { color: var(--gray); margin-bottom: 2.5rem; font-size: 1rem; }
+  .cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #00c4cc, #0097a7);
+    color: white; text-decoration: none;
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-weight: 700; font-size: 1rem;
+    box-shadow: 0 0 30px rgba(0,196,204,0.4);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+  }
+  .cta-button:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(0,196,204,0.6); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(0,196,204,0.4); }
+    50% { box-shadow: 0 0 50px rgba(0,196,204,0.7); }
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--gray); font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nps-section { grid-template-columns: 1fr; }
+    .roadmap-phase { grid-template-columns: 1fr; }
+    .agente-metrics { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">SALUDSA · IA AGÉNTICA</div>
+  <div class="nav-tag">Propuesta Estratégica 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div style="position:relative; z-index:1">
+    <div class="hero-badge">🤖 Inteligencia Agéntica · Experiencia del Cliente</div>
+    <h1>Transformación Digital<br>de Servicio al Cliente</h1>
+    <p class="hero-subtitle">Propuesta estratégica para Cristian Abad — Gerente de Servicio al Cliente, Saludsa<br>6 agentes IA orquestados para llevar su NPS del 6.5 al 9.0</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="value">6+</div>
+        <div class="label">Agentes IA</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="value">9.0</div>
+        <div class="label">NPS Objetivo</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="value">340%</div>
+        <div class="label">ROI Estimado</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="value">12m</div>
+        <div class="label">Implementación</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SITUACION ACTUAL -->
+<section class="fade-in">
+  <div class="section-badge">📊 Diagnóstico Actual</div>
+  <h2 class="section-title">Situación de Servicio al Cliente</h2>
+  <p class="section-desc">Análisis de los canales actuales de Saludsa y sus principales cuellos de botella identificados</p>
+
+  <div class="situation-grid">
+    <div class="situation-card">
+      <div class="icon">📞</div>
+      <h3>Contact Center SAMI</h3>
+      <p>Plataforma de atención telefónica 24/7 para Dr. Salud (opción 1) y Servicio al Cliente L-V 08:30–17:30. Alta dependencia humana para consultas repetitivas.</p>
+      <span class="status status-warning">⚠ Cuello de botella principal</span>
+    </div>
+    <div class="situation-card">
+      <div class="icon">📱</div>
+      <h3>App & Portal</h3>
+      <p>Agendamiento digital, ODAs, reembolsos online, Vitality. Buena cobertura de funciones pero baja adopción en gestión de reclamos complejos.</p>
+      <span class="status status-ok">✓ Funcional</span>
+    </div>
+    <div class="situation-card">
+      <div class="icon">💬</div>
+      <h3>Chat & WhatsApp</h3>
+      <p>Canal activo pero sin automatización inteligente. Escaladas manuales frecuentes. Sin resolución autónoma de reembolsos o disputas de cobertura.</p>
+      <span class="status status-warning">⚠ Sin automatización</span>
+    </div>
+    <div class="situation-card">
+      <div class="icon">📄</div>
+      <h3>Reembolsos & Liquidaciones</h3>
+      <p>Proceso semi-manual con revisión de documentos, validación de contratos y comunicación de resoluciones. Alto volumen, alta fricción para el cliente.</p>
+      <span class="status status-critical">🔴 Alta fricción</span>
+    </div>
+    <div class="situation-card">
+      <div class="icon">🔄</div>
+      <h3>Retención & Renovaciones</h3>
+      <p>NPS actual: 6.5 (meta: 9.0). Clientes en riesgo de churn no detectados a tiempo. Incrementos de tarifas generan bajas. Proceso reactivo, no predictivo.</p>
+      <span class="status status-critical">🔴 NPS: 6.5 → Meta: 9.0</span>
+    </div>
+    <div class="situation-card">
+      <div class="icon">📊</div>
+      <h3>Mercado & Competencia</h3>
+      <p>Mercado $1.026B en 2026 (+7.5%). Competidores: BMI, Humana, Ecuasanitas. IA ya implementada en competidores regionales (Rímac, SURA). Urgencia estratégica.</p>
+      <span class="status status-warning">⚠ Ventana competitiva</span>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 1 -->
+<div class="parallax-banner fade-in">
+  <h2>Del NPS 6.5 al 9.0<br>con <span style="color:var(--accent)">6 Agentes IA Orquestados</span></h2>
+  <p>Cada agente tiene un ROI medible, un impacto directo en NPS y una complejidad de implementación definida. El semáforo de prioridades le permite saber exactamente por dónde empezar.</p>
+</div>
+
+<!-- SEMAFORO DE AGENTES -->
+<section class="fade-in">
+  <div class="section-badge">🚦 Semáforo de Prioridades</div>
+  <h2 class="section-title">6 Agentes IA — Orquestados para Saludsa</h2>
+  <p class="section-desc">Clasificados por ROI potencial, facilidad de implementación e impacto directo en NPS. Verde = arrancar ya, Amarillo = segunda fase, Rojo = transformación profunda.</p>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></div> <strong>VERDE</strong> — Alto ROI · Rápida implementación · Impacto inmediato en NPS</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--yellow);box-shadow:0 0 8px var(--yellow)"></div> <strong>AMARILLO</strong> — ROI medio-alto · Requiere integración · Impacto en 3-6 meses</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red);box-shadow:0 0 8px var(--red)"></div> <strong>ROJO</strong> — Transformador · Complejo · ROI a largo plazo (6-12 meses)</div>
+  </div>
+
+  <div class="semaforo-grid">
+
+    <!-- AGENTE 1: VERDE -->
+    <div class="agente-card verde fade-in">
+      <div class="agente-header">
+        <div>
+          <div class="agente-name">🤖 Agente 1: ARIA — Atención & Resolución Inteligente Autónoma</div>
+          <div class="agente-role">Automatización WhatsApp & Chat · Primera Línea de Atención</div>
+        </div>
+        <div class="semaforo-dot" style="background:var(--green);box-shadow:0 0 15px var(--green)">●</div>
+      </div>
+      <div class="agente-metrics">
+        <div class="metric-item">
+          <div class="metric-value metric-verde">70%</div>
+          <div class="metric-label">Reducción contactos humanos</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-verde">+1.2</div>
+          <div class="metric-label">Impacto NPS estimado</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-verde">3m</div>
+          <div class="metric-label">Time-to-deploy</div>
+        </div>
+      </div>
+      <p class="agente-desc">ARIA resuelve autónomamente el 70% de consultas entrantes por WhatsApp y chat: estado de reembolsos, cobertura de planes, agendamiento de citas, cambios de forma de pago. Se integra directamente sobre SAMI como capa conversacional inteligente. Sin esperas, 24/7, sin fricción.</p>
+      <div class="agente-nps">
+        <span class="nps-icon">📈</span>
+        <span>Impacto directo: Resolución en primer contacto FCR +45% → Promotores activos en <strong>tiempo de respuesta y facilidad de uso</strong></span>
+      </div>
+      <div class="agente-tags">
+        <span class="tag">WhatsApp API</span><span class="tag">NLP español</span><span class="tag">Integración SAMI</span><span class="tag">24/7</span><span class="tag">Alta prioridad ✓</span>
+      </div>
+    </div>
+
+    <!-- AGENTE 2: VERDE -->
+    <div class="agente-card verde fade-in">
+      <div class="agente-header">
+        <div>
+          <div class="agente-name">🛡️ Agente 2: RETAIN — Predicción y Retención de Clientes en Riesgo</div>
+          <div class="agente-role">Churn Prevention · Análisis Predictivo · Outreach Personalizado</div>
+        </div>
+        <div class="semaforo-dot" style="background:var(--green);box-shadow:0 0 15px var(--green)">●</div>
+      </div>
+      <div class="agente-metrics">
+        <div class="metric-item">
+          <div class="metric-value metric-verde">85%</div>
+          <div class="metric-label">Precisión predicción churn</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-verde">+1.5</div>
+          <div class="metric-label">Impacto NPS estimado</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-verde">4m</div>
+          <div class="metric-label">Time-to-deploy</div>
+        </div>
+      </div>
+      <p class="agente-desc">RETAIN analiza señales de riesgo: patrones de queja, frecuencia de uso, historial de pagos, respuesta a incrementos de tarifa. Cuando detecta un cliente en riesgo de baja, activa un flujo personalizado de retención con oferta específica, llamada proactiva o beneficio especial. Convierte detractores en promotores.</p>
+      <div class="agente-nps">
+        <span class="nps-icon">📈</span>
+        <span>Impacto directo: Cada cliente retenido que habría dado NPS 1-6 y pasa a 8-10 mejora el índice. Meta: convertir 15% de detractores en promotores en 6 meses.</span>
+      </div>
+      <div class="agente-tags">
+        <span class="tag">ML predictivo</span><span class="tag">CRM Saludsa</span><span class="tag">Outreach automatizado</span><span class="tag">Alta prioridad ✓</span>
+      </div>
+    </div>
+
+    <!-- AGENTE 3: AMARILLO -->
+    <div class="agente-card amarillo fade-in">
+      <div class="agente-header">
+        <div>
+          <div class="agente-name">⚡ Agente 3: PRESTO — Procesamiento Express de Reembolsos</div>
+          <div class="agente-role">Claims Automation · Validación Documental · Resolución Acelerada</div>
+        </div>
+        <div class="semaforo-dot" style="background:var(--yellow);box-shadow:0 0 15px var(--yellow)">●</div>
+      </div>
+      <div class="agente-metrics">
+        <div class="metric-item">
+          <div class="metric-value metric-amarillo">60%</div>
+          <div class="metric-label">Reducción tiempo procesamiento</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-amarillo">+0.8</div>
+          <div class="metric-label">Impacto NPS estimado</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-amarillo">5m</div>
+          <div class="metric-label">Time-to-deploy</div>
+        </div>
+      </div>
+      <p class="agente-desc">PRESTO automatiza la validación documental de reembolsos usando OCR + IA. Clasifica casos (acreditados/negados/en revisión), verifica cobertura contractual, notifica al cliente en tiempo real. Los casos complejos son escalados con contexto completo al equipo humano. Reduce el frustración más frecuente del cliente Saludsa.</p>
+      <div class="agente-nps">
+        <span class="nps-icon">📈</span>
+        <span>Impacto directo: "Mi reembolso tardó demasiado" es el principal driver de NPS bajo. Resolución en 48h vs. 7-15 días actuales transforma la experiencia.</span>
+      </div>
+      <div class="agente-tags">
+        <span class="tag">OCR + NLP</span><span class="tag">Sistema Reembolsos</span><span class="tag">Notificaciones Push</span><span class="tag">Segunda fase</span>
+      </div>
+    </div>
+
+    <!-- AGENTE 4: AMARILLO -->
+    <div class="agente-card amarillo fade-in">
+      <div class="agente-header">
+        <div>
+          <div class="agente-name">🎯 Agente 4: COACH — Asistente en Tiempo Real para Agentes SAMI</div>
+          <div class="agente-role">Agent Assist · Sugerencias en Vivo · Base de Conocimiento Dinámica</div>
+        </div>
+        <div class="semaforo-dot" style="background:var(--yellow);box-shadow:0 0 15px var(--yellow)">●</div>
+      </div>
+      <div class="agente-metrics">
+        <div class="metric-item">
+          <div class="metric-value metric-amarillo">35%</div>
+          <div class="metric-label">Reducción AHT</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-amarillo">+0.6</div>
+          <div class="metric-label">Impacto NPS estimado</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-amarillo">4m</div>
+          <div class="metric-label">Time-to-deploy</div>
+        </div>
+      </div>
+      <p class="agente-desc">COACH escucha las llamadas en SAMI en tiempo real y sugiere respuestas óptimas, procedimientos correctos, cláusulas de contratos relevantes y scripts de retención al agente humano. Reduce AHT (tiempo promedio de manejo) en 35%, mejora resolución en primer contacto y estandariza la calidad de atención.</p>
+      <div class="agente-nps">
+        <span class="nps-icon">📈</span>
+        <span>Impacto directo: Agentes mejor informados = clientes más satisfechos. FCR +25%. Cada punto de FCR impacta directamente en el NPS.</span>
+      </div>
+      <div class="agente-tags">
+        <span class="tag">STT en tiempo real</span><span class="tag">RAG sobre documentos</span><span class="tag">Integración SAMI</span><span class="tag">Segunda fase</span>
+      </div>
+    </div>
+
+    <!-- AGENTE 5: ROJO -->
+    <div class="agente-card rojo fade-in">
+      <div class="agente-header">
+        <div>
+          <div class="agente-name">🧠 Agente 5: ORACLE — Análisis Predictivo de Salud & Uso</div>
+          <div class="agente-role">Preventive Health AI · Engagement Proactivo · Personalización de Planes</div>
+        </div>
+        <div class="semaforo-dot" style="background:var(--red);box-shadow:0 0 15px var(--red)">●</div>
+      </div>
+      <div class="agente-metrics">
+        <div class="metric-item">
+          <div class="metric-value metric-rojo">180%</div>
+          <div class="metric-label">ROI a 18 meses</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-rojo">+1.0</div>
+          <div class="metric-label">Impacto NPS estimado</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-rojo">9m</div>
+          <div class="metric-label">Time-to-deploy</div>
+        </div>
+      </div>
+      <p class="agente-desc">ORACLE analiza el patrón de uso de cada afiliado (citas, reembolsos, Vitality, DrSalud) y predice sus necesidades de salud. Genera recomendaciones preventivas personalizadas, sugiere planes más adecuados y proactivamente ofrece beneficios de Vitality. Transforma a Saludsa de proveedor reactivo a partner de salud activo.</p>
+      <div class="agente-nps">
+        <span class="nps-icon">📈</span>
+        <span>Impacto diferenciador: "Mi aseguradora se preocupa por mi salud, no solo por cobrarme." Máximo driver de promotores activos. Ventaja competitiva sostenible.</span>
+      </div>
+      <div class="agente-tags">
+        <span class="tag">Análisis longitudinal</span><span class="tag">Vitality API</span><span class="tag">HIPAA compliant</span><span class="tag">Fase 3</span>
+      </div>
+    </div>
+
+    <!-- AGENTE 6: ROJO -->
+    <div class="agente-card rojo fade-in">
+      <div class="agente-header">
+        <div>
+          <div class="agente-name">🔗 Agente 6: NEXUS — Orquestador Central de Todos los Agentes</div>
+          <div class="agente-role">Multi-Agent Orchestration · Routing Inteligente · Dashboard Unificado</div>
+        </div>
+        <div class="semaforo-dot" style="background:var(--red);box-shadow:0 0 15px var(--red)">●</div>
+      </div>
+      <div class="agente-metrics">
+        <div class="metric-item">
+          <div class="metric-value metric-rojo">100%</div>
+          <div class="metric-label">Cobertura ecosistema</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-rojo">+0.5</div>
+          <div class="metric-label">NPS multiplicador</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value metric-rojo">12m</div>
+          <div class="metric-label">Time-to-deploy</div>
+        </div>
+      </div>
+      <p class="agente-desc">NEXUS es el orquestador que coordina todos los agentes anteriores, resuelve conflictos de prioridad, mantiene el contexto completo del cliente a través de todos los canales y genera reportes ejecutivos en tiempo real. Es el cerebro que convierte 5 agentes individuales en una plataforma IA coherente para Saludsa.</p>
+      <div class="agente-nps">
+        <span class="nps-icon">📈</span>
+        <span>Impacto sistémico: Sin orquestación, los agentes trabajan en silos. NEXUS asegura que cada interacción sea consistente, contextualizada y estratégica.</span>
+      </div>
+      <div class="agente-tags">
+        <span class="tag">LLM orchestration</span><span class="tag">Event-driven</span><span class="tag">Dashboard ejecutivo</span><span class="tag">Fase 3</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARALLAX 2 -->
+<div class="parallax-banner fade-in">
+  <h2>NPS: <span style="color:var(--yellow)">6.5</span> → <span style="color:var(--green)">9.0</span><br>en <span style="color:var(--accent)">12 meses</span></h2>
+  <p>La visión de Saludsa es que 9 de cada 10 clientes recomienden la empresa. Con IA agéntica orquestada, este objetivo es alcanzable y medible en cada etapa.</p>
+</div>
+
+<!-- NPS & ROI -->
+<section class="fade-in">
+  <div class="section-badge">📊 Impacto Proyectado</div>
+  <h2 class="section-title">NPS y Retorno de Inversión</h2>
+
+  <div class="nps-section">
+    <div class="nps-gauge-wrapper">
+      <div class="nps-gauge">
+        <div class="nps-circle">
+          <div class="nps-inner">
+            <div class="nps-current">6.5</div>
+            <div class="nps-target">→ 9.0</div>
+          </div>
+        </div>
+      </div>
+      <p style="color:var(--gray);font-size:0.8rem;margin-top:1rem">NPS actual vs objetivo en 12 meses</p>
+    </div>
+    <div class="nps-info">
+      <h3>Drivers de Mejora de NPS</h3>
+      <div class="nps-bar">
+        <div class="nps-bar-label">Tiempo respuesta</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" style="width:85%;background:var(--green)"></div></div>
+        <div class="nps-bar-val" style="color:var(--green)">+1.4</div>
+      </div>
+      <div class="nps-bar">
+        <div class="nps-bar-label">Retención activa</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" style="width:75%;background:var(--green)"></div></div>
+        <div class="nps-bar-val" style="color:var(--green)">+1.2</div>
+      </div>
+      <div class="nps-bar">
+        <div class="nps-bar-label">Reembolsos rápidos</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" style="width:55%;background:var(--yellow)"></div></div>
+        <div class="nps-bar-val" style="color:var(--yellow)">+0.8</div>
+      </div>
+      <div class="nps-bar">
+        <div class="nps-bar-label">Calidad agentes</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" style="width:40%;background:var(--yellow)"></div></div>
+        <div class="nps-bar-val" style="color:var(--yellow)">+0.6</div>
+      </div>
+      <div class="nps-bar">
+        <div class="nps-bar-label">Salud preventiva</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" style="width:30%;background:var(--red)"></div></div>
+        <div class="nps-bar-val" style="color:var(--red)">+0.5</div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--gray);margin-top:1rem">Total acumulado proyectado: <strong style="color:var(--accent)">+4.5 puntos NPS</strong></p>
+    </div>
+  </div>
+
+  <div class="roi-grid" style="margin-top:3rem">
+    <div class="roi-card">
+      <div class="roi-value">70%</div>
+      <div class="roi-label">Automatización contactos</div>
+      <div class="roi-detail">Reducción carga operativa SAMI</div>
+    </div>
+    <div class="roi-card">
+      <div class="roi-value">$2.8M</div>
+      <div class="roi-label">Ahorro operativo anual</div>
+      <div class="roi-detail">Estimado sobre base 40K clientes</div>
+    </div>
+    <div class="roi-card">
+      <div class="roi-value">340%</div>
+      <div class="roi-label">ROI en 12 meses</div>
+      <div class="roi-detail">Inversión $350K → retorno $1.5M+</div>
+    </div>
+    <div class="roi-card">
+      <div class="roi-value">15%</div>
+      <div class="roi-label">Reducción churn</div>
+      <div class="roi-detail">Retención activa con RETAIN</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="fade-in">
+  <div class="section-badge">🗺️ Implementación</div>
+  <h2 class="section-title">Plan de Implementación por Fases</h2>
+  <p class="section-desc">Comenzamos con los agentes verdes para generar ROI inmediato y financiar las fases posteriores.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-phase">
+      <div class="phase-label">
+        <div class="phase-num">01</div>
+        <div class="phase-time">0-3 meses</div>
+      </div>
+      <div class="phase-content">
+        <div class="phase-title" style="color:var(--green)">🟢 FASE VERDE — Quick Wins</div>
+        <ul class="phase-items">
+          <li>Despliegue ARIA en WhatsApp (automatización consultas básicas)</li>
+          <li>Configuración backend SAMI + API de integración</li>
+          <li>Lanzamiento RETAIN (modelo predictivo churn con data histórica)</li>
+          <li>Primeras campañas de retención automatizadas</li>
+          <li>Medición baseline NPS con instrumento estandarizado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-label">
+        <div class="phase-num">02</div>
+        <div class="phase-time">3-6 meses</div>
+      </div>
+      <div class="phase-content">
+        <div class="phase-title" style="color:var(--yellow)">🟡 FASE AMARILLA — Consolidación</div>
+        <ul class="phase-items">
+          <li>Implementación PRESTO para reembolsos automatizados</li>
+          <li>Despliegue COACH como asistente en tiempo real en SAMI</li>
+          <li>Integración con sistema de OCR para documentos de reembolso</li>
+          <li>Dashboard de métricas NPS en tiempo real para Cristian Abad</li>
+          <li>Optimización basada en datos de primeros 3 meses</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-label">
+        <div class="phase-num">03</div>
+        <div class="phase-time">6-12 meses</div>
+      </div>
+      <div class="phase-content">
+        <div class="phase-title" style="color:var(--accent)">🔵 FASE ROJA — Transformación Total</div>
+        <ul class="phase-items">
+          <li>Lanzamiento ORACLE (análisis predictivo de salud y uso)</li>
+          <li>Despliegue NEXUS como orquestador central de todos los agentes</li>
+          <li>Integración completa Vitality + DrSalud + todos los canales</li>
+          <li>Presentación de resultados: NPS objetivo 9.0 alcanzado</li>
+          <li>Escalamiento y expansión a otros departamentos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 3 -->
+<div class="parallax-banner fade-in">
+  <h2>Saludsa como <span style="color:var(--accent)">Referente Regional</span><br>en IA para Salud</h2>
+  <p>Con esta implementación, Saludsa se posiciona como el líder indiscutible en experiencia del cliente en medicina prepagada en Ecuador, con una ventaja competitiva sostenible frente a BMI, Humana y Ecuasanitas.</p>
+</div>
+
+<!-- CTA -->
+<div class="cta-section fade-in">
+  <h2 class="cta-title">¿Listos para arrancar<br>con los agentes verdes?</h2>
+  <p class="cta-subtitle">La conversación de hoy con Cristian Abad es el primer paso.<br>Implementación piloto disponible en 30 días.</p>
+  <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20me%20interesa%20profundizar%20en%20la%20propuesta%20de%20IA%20ag%C3%A9ntica%20para%20Saludsa" class="cta-button">
+    💬 Conversemos por WhatsApp
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Propuesta preparada exclusivamente para <strong>Cristian Abad</strong> — Gerente de Servicio al Cliente, Saludsa</p>
+  <p style="margin-top:0.5rem">Desarrollado por <strong>Felipe Salgado</strong> · IA Agéntica para Medicina Prepagada Ecuador · 2026</p>
+</footer>
+
+<script>
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Agente cards click expand
+document.querySelectorAll('.agente-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.style.transform = card.style.transform === 'scale(1.02)' ? '' : 'scale(1.02)';
+  });
+});
+</script>
+</body>
+</html>
